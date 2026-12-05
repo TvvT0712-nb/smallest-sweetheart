@@ -12,8 +12,8 @@ r=[n for l in u if any(w.lower()in m for w in W(l))for n in N(l)]
 s=list(dict.fromkeys(r))
 R=[]
 for n in N(d['message']):
- if R and len(R[-1])+len(n)<100:R[-1]+=' '+n
- else:R.append(n)
+ if R and len(R[-1]+n)<100:R[-1]+=' '+n
+ else:R+=[n]
 M='happy sad tired anxious angry excited lonely bored'.split()
 V='yay sorry rest breathe vent woohoo company game'.split()
 t=f"Oh {d['name']}, {V[M.index(d['mood'])]}! I remember {' '.join(s)} tell me more."
