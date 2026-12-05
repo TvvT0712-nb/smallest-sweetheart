@@ -1,20 +1,13 @@
-import json,os,re
+import json,os,re,textwrap
 g=os.getenv
-I=g('MAKEFUN_INPUT_DIR','/input')
-O=g('MAKEFUN_OUTPUT_DIR','/output')
-W=re.compile(r'[^\W_]+').findall
+I,O=g('MAKEFUN_INPUT_DIR','/input'),g('MAKEFUN_OUTPUT_DIR','/output')
+W=re.compile(r'\w+').findall
 N=lambda s:[w for w in W(s)if w[0].isupper()]
 f=os.listdir(I)[0]
 d=json.load(open(I+'/'+f))
-m={w.lower()for w in W(d['message'])if len(w)>2}
-u=[x[6:]for x in d['history']if x[0]=='u']
-r=[n for l in u if any(w.lower()in m for w in W(l))for n in N(l)]
-s=list(dict.fromkeys(r))
-R=[]
-for n in N(d['message']):
- if R and len(R[-1]+n)<100:R[-1]+=' '+n
- else:R+=[n]
-M='happy sad tired anxious angry excited lonely bored'.split()
-V='yay sorry rest breathe vent woohoo company game'.split()
-t=f"Oh {d['name']}, {V[M.index(d['mood'])]}! I remember {' '.join(s)} tell me more."
-open(O+'/'+f[:-3]+'.out','w').write(json.dumps({'reply':t,'remember':R}))
+a=d['message']
+m={w.lower()for w in W(a)if w[2:]}
+L='happy yay sad sorry tired rest anxious breathe angry vent excited woohoo lonely company bored game'.split()
+s=dict.fromkeys(n for l in[x[6:]for x in d['history']if x[0]>'t']if{*map(str.lower,W(l))}&m for n in N(l))
+t=f"{d['name']} {L[L.index(d['mood'])+1]} I remember {' '.join(s)} tell me more"
+json.dump({'reply':t,'remember':textwrap.wrap(' '.join(N(a)),100)},open(f'{O}/{f[:-2]}out','w'))
